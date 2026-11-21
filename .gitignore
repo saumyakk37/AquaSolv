@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Virtual environments
+venv/
+.venv/
+esol-venv/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
+
+# Local database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+backups/
+
+# Generated test exports
+aquasolv_test_history.csv
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Manual backup files
+*.backup
+*_backup.py
+*_backup.html
+app.py.backup
+model_service.py.backup
+
+# Local test/archive exports
+aquasolv_test_history.csv
+ESOL_Project16_Outputs.zip

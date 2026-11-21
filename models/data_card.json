@@ -1,0 +1,26 @@
+{
+  "dataset_name": "ESOL (Delaney aqueous solubility dataset)",
+  "original_publication": "Delaney, J. S. (2004), ESOL: estimating aqueous solubility directly from molecular structure.",
+  "dataset_source_url": "ENTER THE EXACT SOURCE URL YOU USED",
+  "dataset_version_or_commit": "Record release, commit, or file version; otherwise write 'not specified by source'",
+  "licence": "VERIFY AND ENTER THE LICENCE FROM THE SOURCE",
+  "download_or_access_date_utc": "2026-11-20",
+  "uploaded_filename": "delaney-processed.csv",
+  "target": "Measured aqueous solubility, logS (log10 mol/L)",
+  "unit": "log mol/L",
+  "intended_use": "Educational benchmarking of molecular aqueous-solubility regression",
+  "not_intended_for": [
+    "Clinical decision-making",
+    "Direct prediction of oral bioavailability",
+    "BCS classification",
+    "Universal prediction across all drug-like molecules"
+  ],
+  "known_limitations": [
+    "Small dataset (about 1,128 compounds in the commonly used ESOL version)",
+    "Limited chemical applicability domain",
+    "Experimental measurements may vary by source and conditions",
+    "Solubility is not equivalent to permeability, absorption, or bioavailability",
+    "Model performance depends on split strategy and chemical coverage"
+  ],
+  "cleaning_policy": "Documented in the curation section below"
+}

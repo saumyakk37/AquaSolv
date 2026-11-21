@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AquaSolv — molecular intelligence for aqueous solubility prediction and cheminformatics research.">
+  <meta name="theme-color" content="#0b1724">
+  <title>{% block title %}AquaSolv | Molecular Intelligence{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">A<span>•</span></span>
+        <span><strong>AquaSolv</strong><small>MOLECULAR INTELLIGENCE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a class="{% if request.endpoint == 'home' %}active{% endif %}" href="{{ url_for('home') }}"><span>⌂</span> Overview</a>
+        <a class="{% if request.endpoint == 'predictor' %}active{% endif %}" href="{{ url_for('predictor') }}"><span>⌬</span> Solubility predictor</a>
+        <a class="{% if request.endpoint == 'models' %}active{% endif %}" href="{{ url_for('models') }}"><span>◈</span> Model intelligence</a>
+        <a class="{% if request.endpoint == 'science' %}active{% endif %}" href="{{ url_for('science') }}"><span>⚗</span> Scientific methodology</a>
+        <a class="{% if request.endpoint == 'history' %}active{% endif %}" href="{{ url_for('history') }}"><span>↺</span> Prediction history</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-card"><span class="status-dot"></span><div><b>Research workspace</b><small>Local application environment</small></div></div>
+        <div class="sidebar-foot">AQUASOLV · RESEARCH EDITION<br>Scientific estimates are not experimental measurements.</div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><span class="brand-mark">A<span>•</span></span><b>AquaSolv</b></div>
+        <div class="breadcrumb-line">MOLECULAR SCIENCE <span>/</span> {% block breadcrumb %}OVERVIEW{% endblock %}</div>
+        <div class="topbar-right"><span class="live-pill"><i></i> SYSTEM ONLINE</span><span class="avatar">AS</span></div>
+      </header>
+      <div class="page-content">{% block content %}{% endblock %}</div>
+      <footer class="footer"><span>© 2026 AquaSolv Molecular Intelligence</span><span>Built for cheminformatics research</span></footer>
+    </main>
+  </div>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

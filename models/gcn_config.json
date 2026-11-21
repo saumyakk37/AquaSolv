@@ -1,0 +1,31 @@
+{
+  "architecture": "ESOL_GCN",
+  "input_dim": 29,
+  "hidden_dim": 64,
+  "dropout": 0.15,
+  "atom_symbols": [
+    "C",
+    "N",
+    "O",
+    "S",
+    "F",
+    "P",
+    "Cl",
+    "Br",
+    "I",
+    "B",
+    "Si",
+    "OTHER"
+  ],
+  "hybridizations": [
+    "SP",
+    "SP2",
+    "SP3",
+    "SP3D",
+    "SP3D2"
+  ],
+  "adjacency": "undirected bond adjacency with self-loops, symmetric degree normalization",
+  "pooling": "masked global mean pooling",
+  "target": "aqueous solubility logS (log10 mol/L)",
+  "seed": 42
+}

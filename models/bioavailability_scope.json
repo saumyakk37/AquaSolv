@@ -1,0 +1,16 @@
+{
+  "what_this_model_predicts": "Aqueous solubility (logS, log10 mol/L)",
+  "what_it_does_not_predict": [
+    "Oral bioavailability (%)",
+    "Absorption fraction",
+    "Permeability",
+    "BCS class"
+  ],
+  "scientific_relevance": "Aqueous solubility can affect dissolution and may influence oral absorption, but it is only one of multiple determinants of bioavailability.",
+  "additional_data_needed_for_bioavailability": [
+    "A clearly defined measured bioavailability endpoint",
+    "Consistent experimental conditions and units",
+    "Sufficiently large and chemically diverse labelled dataset",
+    "Independent validation and applicability-domain analysis"
+  ]
+}

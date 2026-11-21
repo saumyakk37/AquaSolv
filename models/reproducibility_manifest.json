@@ -1,0 +1,16 @@
+{
+  "created_utc": "2026-11-20T12:47:43.628537+00:00",
+  "seed": 42,
+  "dataset_file": "delaney-processed.csv",
+  "dataset_sha256": "3fa1b501b2f940d4b016c3798f5fcd4c897b8455a0217efbb3715ac35011f290",
+  "n_curated_molecules": 1117,
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "numpy": "2.4.6",
+  "pandas": "2.2.3",
+  "scikit_learn": "1.6.1",
+  "rdkit": "2026.09.2",
+  "xgboost": "3.4.1",
+  "pytorch": "2.14.1+cpu",
+  "device": "cpu"
+}

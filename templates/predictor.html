@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Solubility Predictor | AquaSolv{% endblock %}
+{% block breadcrumb %}SOLUBILITY PREDICTOR{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="eyebrow">MOLECULAR ANALYSIS</div><h1>Solubility <em>predictor</em></h1><p>Provide a molecular structure as a SMILES string to validate the molecule, calculate descriptors, and run an available trained model.</p></div>
+<div class="predict-layout">
+  <section class="panel input-panel">
+    <div class="panel-head"><div><div class="eyebrow">INPUT CONFIGURATION</div><h3>Define your molecule</h3></div><span class="panel-symbol">⌬</span></div>
+    <label class="field-label" for="smilesInput">SMILES notation <span>REQUIRED</span></label>
+    <textarea id="smilesInput" class="smiles-input" rows="4" placeholder="Example: CC(=O)Oc1ccccc1C(=O)O"></textarea>
+    <div class="field-hint">Enter a valid Simplified Molecular Input Line Entry System (SMILES) representation.</div>
+    <label class="field-label mt-4" for="modelSelect">Prediction model</label>
+    <select id="modelSelect" class="form-select custom-select">
+      {% for key, item in model_catalog.items() %}
+      <option value="{{ key }}" {% if key == 'xgboost' %}selected{% endif %}>{{ item.name }}{% if not statuses[key].available %} — not connected{% endif %}</option>
+      {% endfor %}
+    </select>
+    <div class="model-note" id="modelNote">Only trained models with matching exported artifacts can return predictions. Unavailable models will not generate placeholder values.</div>
+    <div class="input-actions"><button id="inspectBtn" class="btn-secondary-custom">Validate & calculate descriptors</button><button id="predictBtn" class="btn-primary-custom">Run prediction <span>↗</span></button></div>
+    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    <div class="example-strip"><span>TRY EXAMPLE</span><button class="example-btn" data-smiles="CCO">Ethanol</button><button class="example-btn" data-smiles="CC(=O)Oc1ccccc1C(=O)O">Aspirin</button><button class="example-btn" data-smiles="c1ccccc1">Benzene</button></div>
+  </section>
+  <section class="panel results-panel">
+    <div class="panel-head"><div><div class="eyebrow">MOLECULAR PROFILE</div><h3>Analysis results</h3></div><span class="live-pill"><i></i> READY</span></div>
+    <div id="emptyResults" class="empty-state result-empty"><div class="empty-molecule">⌬</div><b>Awaiting molecular input</b><p>Validate a SMILES string to reveal its molecular profile and calculated properties.</p></div>
+    <div id="moleculeResults" class="d-none">
+      <div class="molecule-summary"><div><span class="eyebrow">CANONICAL SMILES</span><div id="canonicalSmiles" class="canonical-smiles"></div></div><span id="formula" class="formula-chip"></span></div>
+      <div class="structure-preview">
+        <div class="eyebrow">2D MOLECULAR STRUCTURE</div>
+        <img id="moleculeStructure" alt="2D molecular structure">
+      </div>
+      <div class="descriptor-grid" id="descriptorGrid"></div>
+      <div class="prediction-output d-none" id="predictionOutput"><div class="eyebrow">MODEL ESTIMATE · LOGS</div><strong id="predictionValue">—</strong><span>log₁₀(mol/L)</span><p id="predictionText"></p></div>
+      <div class="science-warning">Model estimates are not laboratory measurements. Prediction reliability depends on the model's training domain and validation performance.</div>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script>window.AQUASOLV_MODEL_STATUS = {{ statuses|tojson }};</script><script src="{{ url_for('static', filename='js/predictor.js') }}"></script>{% endblock %}

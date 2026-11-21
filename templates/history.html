@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | AquaSolv{% endblock %}
+{% block breadcrumb %}PREDICTION HISTORY{% endblock %}
+{% block content %}
+<div class="page-intro intro-row"><div><div class="eyebrow">WORKSPACE RECORDS</div><h1>Prediction <em>history</em></h1><p>Review recent molecule submissions and export the workspace record.</p></div><a class="btn-secondary-custom export-btn" href="{{ url_for('export_history') }}">↓ Export CSV</a></div>
+<div class="panel history-panel">
+{% if rows %}
+<div class="table-responsive"><table class="table custom-table"><thead><tr><th>RECORD</th><th>MOLECULE / SMILES</th><th>MODEL</th><th>PREDICTED LOGS</th><th>STATUS</th><th>DATE (UTC)</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>#{{ row["id"] }}</td><td><b>{{ row["canonical_smiles"] or row["smiles"] }}</b></td><td>{{ row["model_name"] }}</td><td>{% if row["predicted_log_s"] is not none %}{{ "%.4f"|format(row["predicted_log_s"]) }}{% else %}—{% endif %}</td><td><span class="table-status">{{ row["status"].replace("_"," ") }}</span></td><td>{{ row["created_at"][:19].replace("T"," ") }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state"><span>↺</span><b>Your history is currently empty</b><p>Once you submit molecules, the records will be listed here.</p><a href="{{ url_for('predictor') }}">Go to predictor →</a></div>{% endif %}
+</div>
+{% endblock %}

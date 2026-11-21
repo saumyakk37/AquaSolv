@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Scientific Methodology | AquaSolv{% endblock %}
+{% block breadcrumb %}SCIENTIFIC METHODOLOGY{% endblock %}
+{% block content %}
+<div class="page-intro"><div class="eyebrow">RESEARCH FOUNDATION</div><h1>Science behind <em>the prediction</em></h1><p>A transparent overview of the data, molecular representations, evaluation design, and scientific boundaries of AquaSolv.</p></div>
+<div class="science-hero"><div><div class="eyebrow">TARGET PROPERTY</div><h2>Aqueous solubility</h2><p>The ESOL benchmark contains experimentally measured aqueous solubility values, commonly represented as logS in log₁₀(mol/L). The model estimates this target property from molecular structure.</p></div><div class="science-equation">logS = log₁₀(S)<small>S expressed in mol/L</small></div></div>
+<div class="method-timeline">
+<div class="method-step"><span>01</span><div><h3>Dataset curation</h3><p>Validate molecular structures with RDKit, canonicalize SMILES, handle invalid entries, and document duplicate handling and record counts.</p></div></div>
+<div class="method-step"><span>02</span><div><h3>Molecular representation</h3><p>Calculate physicochemical descriptors and Morgan fingerprints. A graph convolutional network represents atoms and bonds as a molecular graph.</p></div></div>
+<div class="method-step"><span>03</span><div><h3>Model development</h3><p>Evaluate Random Forest, XGBoost, Support Vector Regression, Extra Trees, and a graph convolutional neural network using consistent curated data and split indices.</p></div></div>
+<div class="method-step"><span>04</span><div><h3>Generalization assessment</h3><p>Compare random and Bemis–Murcko scaffold splits. Scaffold evaluation is a stricter test of performance on unseen molecular frameworks.</p></div></div>
+<div class="method-step"><span>05</span><div><h3>Interpretation and limitations</h3><p>Report regression metrics, confidence intervals, difficult predictions, applicability-domain concerns, and known limitations without overstating model certainty.</p></div></div>
+</div>
+<div class="panel boundary-panel"><div class="eyebrow">IMPORTANT SCIENTIFIC BOUNDARY</div><h3>Solubility is not bioavailability</h3><p>Aqueous solubility can influence dissolution and drug absorption, but it is only one factor in bioavailability. Bioavailability also depends on permeability, metabolism, formulation, transport, and other biological processes. An ESOL-trained model does not directly predict oral bioavailability or establish a Biopharmaceutics Classification System (BCS) class.</p></div>
+{% endblock %}

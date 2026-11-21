@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}AquaSolv | Molecular Intelligence{% endblock %}
+{% block breadcrumb %}OVERVIEW{% endblock %}
+{% block content %}
+<section class="hero-panel">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> CHEMINFORMATICS · PROPERTY PREDICTION</div>
+    <h1>Understand molecules.<br><em>Predict solubility.</em></h1>
+    <p>A molecular intelligence workspace for estimating aqueous solubility, exploring chemical properties, and evaluating machine-learning models.</p>
+    <div class="hero-actions"><a class="btn-primary-custom" href="{{ url_for('predictor') }}">Open solubility predictor <span>↗</span></a><a class="btn-text" href="{{ url_for('science') }}">Explore methodology <span>→</span></a></div>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+    <div class="molecule-core">Aq</div>
+    <span class="atom atom-a"></span><span class="atom atom-b"></span><span class="atom atom-c"></span><span class="atom atom-d"></span>
+    <span class="bond bond-a"></span><span class="bond bond-b"></span><span class="bond bond-c"></span>
+    <div class="art-caption">MOLECULAR<br>PROPERTY SPACE</div>
+  </div>
+</section>
+<section class="section-heading"><div><div class="eyebrow">WORKSPACE SNAPSHOT</div><h2>Research at a glance</h2></div><span class="muted-note">Live application activity</span></section>
+<div class="stat-grid">
+  <div class="stat-card"><div class="stat-top"><span>Prediction records</span><span class="stat-icon">⌁</span></div><strong>{{ total }}</strong><small>Stored in this workspace</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Completed predictions</span><span class="stat-icon">✓</span></div><strong>{{ completed }}</strong><small>Requires connected trained models</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Model families</span><span class="stat-icon">◈</span></div><strong>05</strong><small>Classical ML and graph learning</small></div>
+  <div class="stat-card"><div class="stat-top"><span>Target property</span><span class="stat-icon">⌬</span></div><strong class="target-stat">logS</strong><small>Aqueous solubility · log₁₀(mol/L)</small></div>
+</div>
+<section class="content-grid">
+  <div class="panel">
+    <div class="panel-head"><div><div class="eyebrow">ANALYTICAL WORKSPACE</div><h3>Explore the platform</h3></div><span class="panel-symbol">✳</span></div>
+    <div class="feature-list">
+      <a href="{{ url_for('predictor') }}" class="feature-row"><span class="feature-icon">⌬</span><span><b>Molecular solubility prediction</b><small>Submit a SMILES string and inspect molecular descriptors.</small></span><span class="feature-arrow">↗</span></a>
+      <a href="{{ url_for('models') }}" class="feature-row"><span class="feature-icon">◈</span><span><b>Model intelligence</b><small>Review model families and artifact readiness.</small></span><span class="feature-arrow">↗</span></a>
+      <a href="{{ url_for('science') }}" class="feature-row"><span class="feature-icon">⚗</span><span><b>Scientific methodology</b><small>Understand data curation, scaffold splits and evaluation.</small></span><span class="feature-arrow">↗</span></a>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><div><div class="eyebrow">MODEL REGISTRY</div><h3>Inference readiness</h3></div><a class="small-link" href="{{ url_for('models') }}">View all →</a></div>
+    {% for key, item in statuses.items() %}
+    <div class="model-status-row"><span class="model-mini">{{ loop.index }}</span><span class="model-status-name">{{ item.name }}</span><span class="readiness {% if item.available %}ready{% endif %}"><i></i>{{ item.status }}</span></div>
+    {% endfor %}
+    <p class="fine-print">Models become available after their trained artifacts and matching feature configuration are connected.</p>
+  </div>
+</section>
+<section class="panel recent-panel">
+  <div class="panel-head"><div><div class="eyebrow">ACTIVITY</div><h3>Recent molecular analyses</h3></div><a class="small-link" href="{{ url_for('history') }}">Full history →</a></div>
+  {% if recent %}
+  <div class="table-responsive"><table class="table custom-table"><thead><tr><th>MOLECULE / SMILES</th><th>MODEL</th><th>RESULT</th><th>STATUS</th></tr></thead><tbody>
+  {% for row in recent %}<tr><td><b>{{ row["canonical_smiles"] or row["smiles"] }}</b><small>{{ row["created_at"][:19].replace("T"," ") }} UTC</small></td><td>{{ row["model_name"] }}</td><td>{% if row["predicted_log_s"] is not none %}{{ "%.4f"|format(row["predicted_log_s"]) }}{% else %}—{% endif %}</td><td><span class="table-status">{{ row["status"].replace("_"," ") }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state"><span>⌬</span><b>No molecular analyses yet</b><p>Your submitted molecules and prediction results will appear here.</p><a href="{{ url_for('predictor') }}">Start your first analysis →</a></div>{% endif %}
+</section>
+{% endblock %}
