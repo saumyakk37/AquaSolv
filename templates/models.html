@@ -306,9 +306,11 @@
                         MODEL 0{{ loop.index }}
                     </span>
 
-                    <span class="mi-status {% if statuses[key].available %}ready{% endif %}">
-                        {{ statuses[key].status }}
-                    </span>
+                    {% if statuses[key].available %}
+		    <span class="mi-status ready" title="Available">✓</span>
+		    {% else %}
+		    <span class="mi-status">{{ statuses[key].status }}</span>
+		    {% endif %}
                 </div>
 
                 <h3>{{ item.name }}</h3>
