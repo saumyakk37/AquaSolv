@@ -233,7 +233,7 @@ def _xgboost_features(smiles):
     return features
 
 
-@lru_cache(maxsize=4)
+@lru_cache(maxsize=1)
 def _load_classical_model(model_key):
     """Load and validate one exported classical model."""
     import joblib
@@ -299,48 +299,30 @@ def _predict_classical(smiles, model_key):
 
 
 def model_status():
-    """Check that every model loads and produces a valid prediction."""
+    """Check model artifact availability without loading models."""
     statuses = {}
-    probe_smiles = "CCO"
 
     for key, info in MODEL_CATALOG.items():
-        available = False
-
         if key == "gcn":
-            try:
-                from gcn_service import predict_gcn
+            artifact_path = MODELS_DIR / info["artifact"]
+            config_path = MODELS_DIR / "gcn_config.json"
 
-                result = predict_gcn(probe_smiles)
-                predicted = float(result["predicted_log_s"])
-
-                if np.isfinite(predicted):
-                    available = True
-                    message = "Ready"
-                else:
-                    message = "GCN returned an invalid prediction"
-
-            except Exception as exc:
-                message = f"Verification failed: {exc}"
-
+            available = (
+                artifact_path.is_file()
+                and config_path.is_file()
+            )
         else:
             artifact_path = MODELS_DIR / info["artifact"]
-
-            if not artifact_path.is_file():
-                message = "Model artifact missing"
-
-            else:
-                try:
-                    _predict_classical(probe_smiles, key)
-                    available = True
-                    message = "Ready"
-
-                except Exception as exc:
-                    message = f"Verification failed: {exc}"
+            available = artifact_path.is_file()
 
         statuses[key] = {
             "name": info["name"],
             "available": available,
-            "status": message,
+            "status": (
+                "Available - loads when selected"
+                if available
+                else "Model artifact missing"
+            ),
             "description": info["description"],
         }
 
