@@ -2,6 +2,7 @@ services:
   - type: web
     name: aquasolv
     runtime: python
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --workers 1 --threads 4 --timeout 180
     envVars:
@@ -10,8 +11,4 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: AQUASOLV_DATABASE
-        value: /var/data/aquasolv.db
-    disk:
-      name: aquasolv-data
-      mountPath: /var/data
-      sizeGB: 1
+        value: /tmp/aquasolv.db
